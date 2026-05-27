@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <!-- Mask to show only left ring where it doesn't overlap right ring -->
+    <mask id="leftFront">
+      <rect width="200" height="200" fill="white"/>
+      <!-- Hide the area behind the right ring stroke -->
+      <ellipse cx="127" cy="80" rx="31" ry="31" fill="black"/>
+      <!-- But keep a diagonal slice visible (left-over-right at top) -->
+      <polygon points="96,49 104,49 100,75 100,85 96,111 104,111" fill="white"/>
+    </mask>
+  </defs>
+
+  <!-- Green circle background -->
+  <circle cx="100" cy="100" r="100" fill="#4CAF50"/>
+
+  <!-- RIGHT ring (drawn first = behind) -->
+  <circle cx="127" cy="80" r="31" fill="none" stroke="white" stroke-width="11"/>
+
+  <!-- LEFT ring drawn on top using mask — front at top crossing -->
+  <circle cx="73" cy="80" r="31" fill="none" stroke="white" stroke-width="11" mask="url(#leftFront)"/>
+
+  <!-- Re-draw bottom-half of left ring fully (no mask needed below crossing) -->
+  <path d="M 73 111 A 31 31 0 0 1 42 80" fill="none" stroke="white" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Open book -->
+  <!-- Left page: curves from center-spine out to left -->
+  <path d="M 100 128 C 90 124, 56 124, 44 132 L 44 158 C 56 152, 90 152, 100 154 Z" fill="white"/>
+  <!-- Right page -->
+  <path d="M 100 128 C 110 124, 144 124, 156 132 L 156 158 C 144 152, 110 152, 100 154 Z" fill="white"/>
+  <!-- Page lines (inner detail) -->
+  <line x1="70" y1="128" x2="44" y2="132" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70" y1="135" x2="44" y2="139" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="130" y1="128" x2="156" y2="132" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="130" y1="135" x2="156" y2="139" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
