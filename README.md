@@ -82,17 +82,35 @@ cloudflared tunnel run adlens-api
 3. **Deployments** → click the latest → **Redeploy**.
 4. Done — open the Vercel URL.
 
-### Day-to-day workflow
+## Live deployment (this instance)
 
-Each time you want the live site to work, on your Mac run:
+- **Frontend:** https://adlibrary.serves.in (Vercel)
+- **Backend API:** https://adlens.justassign.com (Cloudflare named tunnel → this Mac `:3001`)
+- `VITE_API_URL` on Vercel points at the backend — set once, permanent.
+
+### Auto-start (already configured)
+
+The backend auto-starts on login and self-heals via macOS LaunchAgents:
+
+- `~/Library/LaunchAgents/com.bosc.adlens.server.plist` → runs `server.cjs`
+- `~/Library/LaunchAgents/com.bosc.adlens.tunnel.plist` → runs `cloudflared tunnel run adlens-api`
+- Ollama container has `--restart unless-stopped`, so it comes back with Docker.
+
+> Requires **Docker Desktop set to start on login** (Docker Desktop → Settings → General → "Start Docker Desktop when you sign in").
+
+### Managing the stack
 
 ```bash
-docker start ollama                              # turn on the LLM
-node server.cjs &                                # start API
-cloudflared tunnel run adlens-api                # expose to internet
+./scripts/adlens.sh status     # health of all layers
+./scripts/adlens.sh restart    # restart server + tunnel
+./scripts/adlens.sh stop       # take the live site offline
+./scripts/adlens.sh start      # bring it back
+./scripts/adlens.sh logs       # tail server + tunnel logs
 ```
 
-Close the tunnel terminal when you're done — the live site will return network errors until you restart it.
+Logs: `~/Library/Logs/adlens-server.log` and `~/Library/Logs/adlens-tunnel.log`.
+
+The live site only works while this Mac is on. When it's off, `adlibrary.serves.in` loads but searches error out.
 
 ---
 
